@@ -100,9 +100,9 @@ WHERE login = 'Conf2027';
 
 ```sql
 INSERT INTO bookings
-&#x20;   (user_id, room_id, start_date, payment_method_id)
+    (user_id, room_id, start_date, payment_method_id)
 VALUES
-&#x20;   (9999, 1, '2027-03-01', 1);
+    (9999, 1, '2027-03-01', 1);
 ```
 
 **Результат**
@@ -130,9 +130,9 @@ FOREIGN KEY (`user_id`) REFERENCES `users` (`id`))
 
 ```sql
 INSERT INTO bookings
-&#x20;   (user_id, room_id, start_date, payment_method_id)
+    (user_id, room_id, start_date, payment_method_id)
 VALUES
-&#x20;   (1, 1, '2027-03-01', 1);
+    (1, 1, '2027-03-01', 1);
 
 SELECT b.id, s.name AS status
 FROM bookings b
@@ -155,12 +155,12 @@ JOIN statuses s ON s.id = b.status_id;
 
 ```sql
 SELECT
-&#x20;   b.id,
-&#x20;   u.login,
-&#x20;   rm.name AS room,
-&#x20;   b.start_date,
-&#x20;   pm.name AS payment,
-&#x20;   s.name AS status
+    b.id,
+    u.login,
+    rm.name AS room,
+    b.start_date,
+    pm.name AS payment,
+    s.name AS status
 FROM bookings b
 JOIN users u ON u.id = b.user_id
 JOIN rooms rm ON rm.id = b.room_id
@@ -186,9 +186,9 @@ JOIN statuses s ON s.id = b.status_id;
 
 ```sql
 SELECT
-&#x20;   id,
-&#x20;   login,
-&#x20;   password_hash
+    id,
+    login,
+    password_hash
 FROM users
 WHERE login = 'Conf2027';
 ```
