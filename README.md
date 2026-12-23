@@ -7,3 +7,16 @@
 
 Команда запуска сервера:
 php -S localhost:8000 -t public
+
+## Запуск
+
+1. Запустить MySQL в Open Server Panel.
+2. Создать базу данных conference_portal.
+3. Скопировать config/local.example.php в config/local.php.
+4. Заполнить параметры подключения к базе данных.
+5. Открыть терминал в корневой папке проекта.
+6. Выполнить команду запуска сервера:
+
+    php -S localhost:8000 -t public
+
+7. Перейти в браузере по адресу http://localhost:8000.
