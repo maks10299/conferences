@@ -1,38 +1,71 @@
 <?php
+
 declare(strict_types=1);
 
-$config = require __DIR__ . '/../config/local.php';
+use App\Db;
 
-$drivers = PDO::getAvailableDrivers();
+require __DIR__ . '/../src/bootstrap.php';
 
+$title = 'Конференции.РФ';
+$rooms = [];
+$error = null;
+
+// Получение списка помещений из базы данных
 try {
-    $dsn = "mysql:host={$config['host']};dbname={$config['name']};charset=utf8mb4";
-
-    $pdo = new PDO($dsn, $config['user'], $config['pass'], [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
-    ]);
-
-    $pdo->query('SELECT 1');
-    $message = 'База данных доступна';
-} catch (PDOException $e) {
-    $message = 'Ошибка подключения к базе данных';
+    $rooms = Db::pdo()
+        ->query('SELECT name FROM rooms ORDER BY id')
+        ->fetchAll();
+} catch (PDOException $exception) {
+    $error = 'Не удалось получить данные. Проверьте подключение к базе.';
 }
-?>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <title>Проверка окружения</title>
-</head>
-<body>
-    <h1>Конференции.РФ</h1>
-    <h2>Проверка рабочего окружения</h2>
 
-    <p>Версия PHP: <?= PHP_VERSION ?></p>
-    <p>Драйверы PDO: <?= htmlspecialchars(implode(', ', $drivers)) ?></p>
-    <p>mbstring: <?= extension_loaded('mbstring') ? 'Подключено' : 'Отсутствует' ?></p>
-    <p><strong><?= htmlspecialchars($message) ?></strong></p>
-</body>
-</html>
+// Подключение общей шапки
+require __DIR__ . '/../views/header.php';
+?>
+
+<section class="hero">
+    <h1>Бронирование помещений для конференций</h1>
+
+    <p class="hero-description">
+        Выберите подходящее помещение для проведения
+        вашего мероприятия.
+    </p>
+</section>
+
+<section class="rooms-section">
+
+    <h2>Доступные помещения</h2>
+
+    <?php if ($error !== null): ?>
+
+        <div class="alert alert-error" role="alert">
+            <?= e($error) ?>
+        </div>
+
+    <?php elseif (empty($rooms)): ?>
+
+        <p class="empty-message">
+            В данный момент нет доступных помещений.
+        </p>
+
+    <?php else: ?>
+
+        <ul class="rooms-list">
+            <?php foreach ($rooms as $room): ?>
+
+                <li class="room-card">
+                    <div class="room-icon" aria-hidden="true"></div>
+
+                    <h3 class="room-title">
+                        <?= e($room['name']) ?>
+                    </h3>
+                </li>
+
+            <?php endforeach; ?>
+        </ul>
+
+    <?php endif; ?>
+
+</section>
+
+<?php require __DIR__ . '/../views/footer.php'; ?>
